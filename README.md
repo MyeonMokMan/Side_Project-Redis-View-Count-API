@@ -1,7 +1,5 @@
-# side-project-Redis-View-Count
-# 🚀 프로젝트 이름
-
-> 프로젝트를 한 줄로 소개하는 문구
+# 🚀 Redis-View-Count
+> Redis를 활용하여 조회 수 카운트 구현
 
 ## 📌 프로젝트 소개
 - 프로젝트를 시작한 이유
@@ -14,7 +12,6 @@
 - Java
 - Spring Boot
 - Spring Data JPA
-- Spring Security
 
 ### Database
 - MySQL
@@ -33,13 +30,3 @@
 ## 📋 요구사항 정의
 - 기능적 요구사항
 - 비기능적 요구사항
-
-## 🏗 시스템 아키텍처
-
-## 🗄 ERD
-
-## 📁 프로젝트 디렉터리 구조
-
-## ⚙️ 실행 방법
-
-## 👨‍💻 개발 기간 및 개발자
