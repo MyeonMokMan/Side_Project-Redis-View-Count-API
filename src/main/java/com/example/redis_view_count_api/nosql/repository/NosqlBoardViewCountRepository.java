@@ -19,7 +19,8 @@ public class NosqlBoardViewCountRepository implements NosqlViewCountRepository {
 
     @Override
     public Long read(Long id) {
-        return null;
+        String count = stringRedisTemplate.opsForValue().get(generatedKey(id));
+        return count == null ? 0L : Long.parseLong(count);
     }
 
     private String generatedKey(Long id) {
