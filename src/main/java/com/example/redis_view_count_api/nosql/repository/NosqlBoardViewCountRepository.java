@@ -1,4 +1,28 @@
 package com.example.redis_view_count_api.nosql.repository;
 
-public class NosqlBoardViewCountRepository {
+import lombok.RequiredArgsConstructor;
+import org.springframework.data.redis.core.StringRedisTemplate;
+import org.springframework.stereotype.Repository;
+
+@Repository
+@RequiredArgsConstructor
+public class NosqlBoardViewCountRepository implements NosqlViewCountRepository {
+
+    private final StringRedisTemplate stringRedisTemplate;
+
+    private static final String key = "view::board::%s::view_count";
+
+    @Override
+    public Long increase(Long id) {
+        return stringRedisTemplate.opsForValue().increment(generatedKey(id));
+    }
+
+    @Override
+    public Long read(Long id) {
+        return null;
+    }
+
+    private String generatedKey(Long id) {
+        return String.format(key, id);
+    }
 }
