@@ -10,7 +10,9 @@ class RedisViewCountApiApplicationTests {
 
 	@Test
 	void contextLoads() {
+
 		log.info("테스트");
+		log.info("테스트2");
 	}
 
 }
