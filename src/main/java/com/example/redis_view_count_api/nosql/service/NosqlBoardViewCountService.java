@@ -6,6 +6,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.Duration;
+
 @Service
 @RequiredArgsConstructor
 @Transactional
@@ -14,13 +16,19 @@ public class NosqlBoardViewCountService {
     private final NosqlBoardViewCountRepository nosqlBoardViewCountRepository;
     private final BoardViewCountRepository boardViewCountRepository;
 
-    public Long increase(Long id) {
+    private static final Duration LOCK_TTL = Duration.ofMinutes(10);
 
-        Long count = nosqlBoardViewCountRepository.increase(id);
+    public Long increase(Long boardId, Long userId) {
 
+        // 10분 마다 조회 하는 로직
+        if(!nosqlBoardViewCountRepository.lock(boardId, userId, LOCK_TTL)) {
+            return nosqlBoardViewCountRepository.read(boardId);
+        }
+
+        Long count = nosqlBoardViewCountRepository.increase(boardId);
         // 조회 수 100회 마다 백업 처리
         if(count % 100 == 0) {
-            boardViewCountRepository.updateBoardViewCount(id, count);
+            boardViewCountRepository.updateBoardViewCount(boardId, count);
         }
 
         return count;

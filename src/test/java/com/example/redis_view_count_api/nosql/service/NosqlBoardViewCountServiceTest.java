@@ -31,7 +31,7 @@ class NosqlBoardViewCountServiceTest {
 
         for(int i=0; i<10001; i++) {
             executorService.submit(() -> {
-                    nosqlBoardViewCountService.increase(1L);
+                    nosqlBoardViewCountService.increase(1L, 1L);
                     countDownLatch.countDown();
                 }
             );
