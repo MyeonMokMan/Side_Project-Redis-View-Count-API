@@ -11,13 +11,14 @@ import java.time.Duration;
 @Service
 @RequiredArgsConstructor
 @Transactional
-public class NosqlBoardViewCountService {
+public class NosqlBoardViewCountService implements NoSqlViewCountService {
 
     private final NosqlBoardViewCountRepository nosqlBoardViewCountRepository;
     private final BoardViewCountRepository boardViewCountRepository;
 
     private static final Duration LOCK_TTL = Duration.ofMinutes(10);
 
+    @Override
     public Long increase(Long boardId, Long userId) {
 
         // 10분 마다 조회 하는 로직
@@ -34,7 +35,8 @@ public class NosqlBoardViewCountService {
         return count;
     }
 
-    public Long readCount(Long id) {
+    @Override
+    public Long read(Long id) {
         return nosqlBoardViewCountRepository.read(id);
     }
 

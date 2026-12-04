@@ -40,7 +40,7 @@ class NosqlBoardViewCountServiceTest {
 
         long end = System.currentTimeMillis();
 
-        log.info("조회 수 = {}", nosqlBoardViewCountService.readCount(1L));
+        log.info("조회 수 = {}", nosqlBoardViewCountService.read(1L));
         log.info("백업 조회 수 = {}", boardViewCountRepository.findCountByBoardId(1L).get());
         log.info("실행 시간 = {} ms", end-start);
     }
