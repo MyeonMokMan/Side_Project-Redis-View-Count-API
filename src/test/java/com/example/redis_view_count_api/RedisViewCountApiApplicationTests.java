@@ -4,15 +4,18 @@ import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
-@SpringBootTest
 @Slf4j
 class RedisViewCountApiApplicationTests {
 
 	@Test
-	void contextLoads() {
+	void main() {
+		contextLoads(3, 2);
+	}
 
-		log.info("테스트");
-		log.info("테스트2");
+	@Test
+	void contextLoads(int num1, int num2) {
+
+		log.info("result = {}", (int) ((double)num1 / num2  * 1000));
 	}
 
 }

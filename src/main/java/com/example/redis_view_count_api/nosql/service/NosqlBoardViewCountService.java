@@ -3,6 +3,7 @@ package com.example.redis_view_count_api.nosql.service;
 import com.example.redis_view_count_api.nosql.repository.BoardViewCountRepository;
 import com.example.redis_view_count_api.nosql.repository.NosqlBoardViewCountRepository;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -11,6 +12,7 @@ import java.time.Duration;
 @Service
 @RequiredArgsConstructor
 @Transactional
+@Slf4j
 public class NosqlBoardViewCountService implements NoSqlViewCountService {
 
     private final NosqlBoardViewCountRepository nosqlBoardViewCountRepository;

@@ -5,10 +5,7 @@ import com.example.redis_view_count_api.nosql.service.NosqlBoardViewCountService
 import com.example.redis_view_count_api.nosql.type.ViewType;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/views/nosql")
@@ -30,6 +27,24 @@ public class NosqlViewCountController {
         return ResponseEntity.ok(noSqlViewCountService.read(id));
     }
 
+    /*
+    * 조회 수 증가
+    */
+    @PostMapping("/{type}/{id}/users/{userId}")
+    public Long increaseView(
+            @PathVariable("type") String viewType,
+            @PathVariable("id") Long id,
+            @PathVariable("userId") Long userId
+    ) {
+
+        NoSqlViewCountService noSqlViewCountService = getViewType(viewType);
+
+        return noSqlViewCountService.increase(id, userId);
+    }
+
+    /*
+    * 조회 수 타입
+    */
     private NoSqlViewCountService getViewType(String viewType) {
 
         ViewType type = null;
@@ -43,8 +58,10 @@ public class NosqlViewCountController {
             case BOARD -> {
                 return nosqlBoardViewCountService;
             }
-        }
 
-        return null;
+            default -> {
+                throw new IllegalArgumentException("지원하지 않는 조회 대상입니다.");
+            }
+        }
     }
 }
