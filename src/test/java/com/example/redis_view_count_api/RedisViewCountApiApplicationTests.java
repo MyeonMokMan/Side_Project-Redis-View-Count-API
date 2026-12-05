@@ -11,11 +11,3 @@ class RedisViewCountApiApplicationTests {
 	void main() {
 		contextLoads(3, 2);
 	}
-
-	@Test
-	void contextLoads(int num1, int num2) {
-
-		log.info("result = {}", (int) ((double)num1 / num2  * 1000));
-	}
-
-}
