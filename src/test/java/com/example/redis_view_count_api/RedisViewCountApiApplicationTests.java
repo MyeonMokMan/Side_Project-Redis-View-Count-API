@@ -6,8 +6,4 @@ import org.springframework.boot.test.context.SpringBootTest;
 
 @Slf4j
 class RedisViewCountApiApplicationTests {
-
-	@Test
-	void main() {
-		contextLoads(3, 2);
-	}
+}

@@ -14,7 +14,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 @SpringBootTest
 @Slf4j
-class NosqlBoardViewCountServiceTest {
+class NosqlBoardViewCountBackupServiceTest {
 
     @Autowired
     NosqlBoardViewCountService nosqlBoardViewCountService;

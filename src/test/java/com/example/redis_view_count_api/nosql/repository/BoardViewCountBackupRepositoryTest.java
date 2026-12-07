@@ -9,7 +9,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 @SpringBootTest
 @Slf4j
-class BoardViewCountRepositoryTest {
+class BoardViewCountBackupRepositoryTest {
 
     @Autowired
     BoardViewCountRepository boardViewCountRepository;

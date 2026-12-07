@@ -1,4 +1,4 @@
-package com.example.redis_view_count_api.nosql.entity;
+package com.example.redis_view_count_api.db.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -8,12 +8,11 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.ToString;
-import org.springframework.data.annotation.CreatedDate;
 
 import java.time.LocalDateTime;
 
 /*
- * 조회 수 백업용 엔티티
+ * 조회 수 RDB용 엔티티
  */
 @Table(name = "board_view_count")
 @Entity
@@ -37,4 +36,7 @@ public class BoardViewCount {
         return boardViewCount;
     }
 
+    public Long viewCountIncrease() {
+        return ++count;
+    }
 }
