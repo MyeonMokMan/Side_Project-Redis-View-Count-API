@@ -10,7 +10,7 @@ import org.springframework.stereotype.Repository;
 import java.util.Optional;
 
 @Repository
-public interface BoardViewCountRepository extends JpaRepository<BoardViewCountBackup, Long> {
+public interface BoardViewCountBackupRepository extends JpaRepository<BoardViewCountBackup, Long> {
 
     @Query(
             value = "update board_view_count_backup set count = :count " +

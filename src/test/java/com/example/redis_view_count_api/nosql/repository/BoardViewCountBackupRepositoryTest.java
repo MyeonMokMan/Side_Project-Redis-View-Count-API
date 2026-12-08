@@ -5,17 +5,15 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
-import static org.junit.jupiter.api.Assertions.*;
-
 @SpringBootTest
 @Slf4j
 class BoardViewCountBackupRepositoryTest {
 
     @Autowired
-    BoardViewCountRepository boardViewCountRepository;
+    BoardViewCountBackupRepository boardViewCountBackupRepository;
 
     @Test
     void findBoardViewCount() {
-        log.info(boardViewCountRepository.findById(1L).get().toString());
+        log.info(boardViewCountBackupRepository.findById(1L).get().toString());
     }
 }
