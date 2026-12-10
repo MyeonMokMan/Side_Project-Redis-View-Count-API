@@ -18,31 +18,36 @@ public class RdbBoardViewCountService implements RdbViewCountService {
     @Override
     public Long increase(Long boardId, Long userId) {
 
-        // 10분 마다 조회 하는 로직
+        // 비관적 락
 
-        // 조회 업데이트
+        // null이 나올 경우 insert
+
+        // 10분 이후면 조회 수 증가
+        rdbBoardViewCountRepository.updateBoardViewCount(boardId);
+
         Optional<BoardViewCount> optionalBoardViewCount = rdbBoardViewCountRepository.findById(boardId);
-        BoardViewCount boardViewCount = optionalBoardViewCount.orElseThrow();
-        Long viewCount = boardViewCount.viewCountIncrease();
 
-        return viewCount;
+        return optionalBoardViewCount
+                .map(BoardViewCount::getCount)
+                .orElse(0L);
     }
 
     @Override
     @Transactional(readOnly = true)
     public Long read(Long boardId) {
         Optional<BoardViewCount> optionalBoardViewCount = rdbBoardViewCountRepository.findById(boardId);
-        return optionalBoardViewCount.orElseThrow().getCount();
+        return optionalBoardViewCount
+                .map(BoardViewCount::getCount)
+                .orElse(0L);
     }
 
     public Long increaseNoLock(Long boardId) {
         // 조회 업데이트
-        //Optional<BoardViewCount> optionalBoardViewCount = rdbBoardViewCountRepository.findById(boardId);
-        //BoardViewCount boardViewCount = optionalBoardViewCount.orElseThrow();
-        //Long viewCount = boardViewCount.viewCountIncrease();
+        rdbBoardViewCountRepository.updateBoardViewCount(boardId);
+        Optional<BoardViewCount> optionalBoardViewCount = rdbBoardViewCountRepository.findById(boardId);
 
-        Long viewCount = rdbBoardViewCountRepository.updateBoardViewCount(boardId);
-
-        return viewCount;
+        return optionalBoardViewCount
+                .map(BoardViewCount::getCount)
+                .orElse(0L);
     }
 }
