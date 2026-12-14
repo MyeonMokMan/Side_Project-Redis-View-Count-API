@@ -25,4 +25,16 @@ public class BoardViewHistory {
         this.boardViewHistoryId = boardViewHistoryId;
         this.lastViewedDate = LocalDateTime.now();
     }
+
+    public boolean isExpired() {
+        return lastViewedDate.isBefore(
+                LocalDateTime.now().minusMinutes(10)
+        ) || lastViewedDate.isEqual(
+                LocalDateTime.now().minusMinutes(10)
+        );
+    }
+
+    public void updateLastViewedAt() {
+        this.lastViewedDate = LocalDateTime.now();
+    }
 }

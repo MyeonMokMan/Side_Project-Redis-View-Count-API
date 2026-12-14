@@ -23,11 +23,11 @@ class NosqlBoardViewCountBackupServiceTest {
     @Test
     void increase() throws InterruptedException {
         ExecutorService executorService = Executors.newFixedThreadPool(100);
-        CountDownLatch countDownLatch = new CountDownLatch(10001);
+        CountDownLatch countDownLatch = new CountDownLatch(10000);
 
         long start = System.currentTimeMillis();
 
-        for(int i=0; i<10001; i++) {
+        for(int i=0; i<10000; i++) {
             executorService.submit(() -> {
                     nosqlBoardViewCountService.increase(1L, 1L);
                     countDownLatch.countDown();

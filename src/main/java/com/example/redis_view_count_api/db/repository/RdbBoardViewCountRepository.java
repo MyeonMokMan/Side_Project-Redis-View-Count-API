@@ -6,6 +6,7 @@ import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
 @Repository
 public interface RdbBoardViewCountRepository extends JpaRepository<BoardViewCount, Long> {
@@ -16,5 +17,6 @@ public interface RdbBoardViewCountRepository extends JpaRepository<BoardViewCoun
             nativeQuery = true
     )
     @Modifying
-    Long updateBoardViewCount(@Param("boardId") Long boardId);
+    @Transactional
+    int updateBoardViewCount(@Param("boardId") Long boardId);
 }
