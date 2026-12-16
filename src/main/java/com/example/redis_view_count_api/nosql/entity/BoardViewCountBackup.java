@@ -8,19 +8,18 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.ToString;
-import org.springframework.data.annotation.CreatedDate;
 
 import java.time.LocalDateTime;
 
 /*
  * 조회 수 백업용 엔티티
  */
-@Table(name = "board_view_count")
+@Table(name = "board_view_count_backup")
 @Entity
 @Getter
 @ToString
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
-public class BoardViewCount {
+public class BoardViewCountBackup {
 
     @Id
     private Long boardId;
@@ -30,11 +29,11 @@ public class BoardViewCount {
     @Column(updatable = false)
     private LocalDateTime createdDate;
 
-    public static BoardViewCount init(Long boardId, Long count) {
-        BoardViewCount boardViewCount = new BoardViewCount();
-        boardViewCount.boardId = boardId;
-        boardViewCount.count = count;
-        return boardViewCount;
+    public static BoardViewCountBackup init(Long boardId, Long count) {
+        BoardViewCountBackup boardViewCountBackup = new BoardViewCountBackup();
+        boardViewCountBackup.boardId = boardId;
+        boardViewCountBackup.count = count;
+        return boardViewCountBackup;
     }
 
 }

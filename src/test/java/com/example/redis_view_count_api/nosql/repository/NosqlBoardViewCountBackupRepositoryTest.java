@@ -13,7 +13,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 @SpringBootTest
 @Slf4j
-class NosqlBoardViewCountRepositoryTest {
+class NosqlBoardViewCountBackupRepositoryTest {
 
     @Autowired
     NosqlBoardViewCountRepository nosqlBoardViewCountRepository;

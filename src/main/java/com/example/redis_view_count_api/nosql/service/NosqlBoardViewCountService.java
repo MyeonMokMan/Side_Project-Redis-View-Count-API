@@ -1,6 +1,6 @@
 package com.example.redis_view_count_api.nosql.service;
 
-import com.example.redis_view_count_api.nosql.repository.BoardViewCountRepository;
+import com.example.redis_view_count_api.nosql.repository.BoardViewCountBackupRepository;
 import com.example.redis_view_count_api.nosql.repository.NosqlBoardViewCountRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -16,7 +16,7 @@ import java.time.Duration;
 public class NosqlBoardViewCountService implements NoSqlViewCountService {
 
     private final NosqlBoardViewCountRepository nosqlBoardViewCountRepository;
-    private final BoardViewCountRepository boardViewCountRepository;
+    private final BoardViewCountBackupRepository boardViewCountBackupRepository;
 
     private static final Duration LOCK_TTL = Duration.ofMinutes(10);
 
@@ -31,7 +31,7 @@ public class NosqlBoardViewCountService implements NoSqlViewCountService {
         Long count = nosqlBoardViewCountRepository.increase(boardId);
         // 조회 수 100회 마다 백업 처리
         if(count % 100 == 0) {
-            boardViewCountRepository.updateBoardViewCount(boardId, count);
+            boardViewCountBackupRepository.updateBoardViewCount(boardId, count);
         }
 
         return count;

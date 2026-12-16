@@ -3,6 +3,7 @@ package com.example.redis_view_count_api.nosql.controller;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.annotation.Rollback;
 import org.springframework.web.client.RestClient;
 
 import java.util.concurrent.CountDownLatch;
@@ -17,14 +18,16 @@ class NosqlViewCountControllerTest {
     RestClient restClient = RestClient.create("http://localhost:8080");
 
     @Test
+    @Rollback(value = false)
     void increaseAndViewTest() throws InterruptedException {
         ExecutorService executorService = Executors.newFixedThreadPool(100);
-        CountDownLatch latch = new CountDownLatch(10000);
+        CountDownLatch latch = new CountDownLatch(1000);
 
-        for(int i=0; i<10000; i++) {
+        for(int i=0; i<1000; i++) {
+            int a = i;
             executorService.submit(() -> {
                 restClient.post()
-                        .uri("/api/views/nosql/board/1/users/1")
+                        .uri("/api/views/nosql/{type}/{id}/users/{userId}", "board", 1L, a)
                         .retrieve()
                         .toBodilessEntity();
                 latch.countDown();
