@@ -1,0 +1,46 @@
+package com.example.redisviewcountapi.nosql.service;
+
+import com.example.redisviewcountapi.nosql.repository.BoardViewCountBackupRepository;
+import lombok.extern.slf4j.Slf4j;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
+@SpringBootTest
+@Slf4j
+class NosqlBoardViewCountBackupServiceTest {
+
+    @Autowired
+    NosqlBoardViewCountService nosqlBoardViewCountService;
+
+    @Autowired
+    BoardViewCountBackupRepository boardViewCountBackupRepository;
+
+    @Test
+    void increase() throws InterruptedException {
+        ExecutorService executorService = Executors.newFixedThreadPool(100);
+        CountDownLatch countDownLatch = new CountDownLatch(10000);
+
+        long start = System.currentTimeMillis();
+
+        for(int i=0; i<10000; i++) {
+            executorService.submit(() -> {
+                    nosqlBoardViewCountService.increase(1L, 1L);
+                    countDownLatch.countDown();
+                }
+            );
+        }
+        countDownLatch.await();
+
+        long end = System.currentTimeMillis();
+
+        log.info("조회 수 = {}", nosqlBoardViewCountService.read(1L));
+        log.info("백업 조회 수 = {}", boardViewCountBackupRepository.findCountByBoardId(1L).get());
+        log.info("실행 시간 = {} ms", end-start);
+    }
+
+}
